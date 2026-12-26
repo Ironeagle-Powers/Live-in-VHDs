@@ -26,7 +26,7 @@ VHD and BCD knowledge for people who already know a little and hit the wall anyw
 
 ## Reading a BCD
 
-Case is handwriting. Windows-written entries preserve on-disk filename case: vhd=[F:]\Vhdx\Usb.VHDX, \Windows\System32\Winload.efi. Human-written entries look typed: Zorg.vhdx, \Windows\system32\winload.efi.
+Case is handwriting. Windows-written entries preserve on-disk filename case: vhd=[F:]\Vhdx\Recovery.VHDX, \Windows\System32\Winload.efi. Human-written entries look typed: YourVHD.vhdx, \Windows\system32\winload.efi.
 
 ## Scripts
 

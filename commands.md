@@ -11,22 +11,22 @@ bcdedit /export C:\bcd-backup
 Drive letter, the normal way:
 
 ```cmd
-bcdedit /set {guid} device vhd=[F:]\Vhdx\Zorg.vhdx
-bcdedit /set {guid} osdevice vhd=[F:]\Vhdx\Zorg.vhdx
+bcdedit /set {guid} device vhd=[F:]\Vhdx\YourVHD.vhdx
+bcdedit /set {guid} osdevice vhd=[F:]\Vhdx\YourVHD.vhdx
 ```
 
 Locate, no letter. Boot manager hunts the volumes for that exact path. Use a path nothing else on the machine shares, or it may find the wrong twin:
 
 ```cmd
-bcdedit /set {guid} device vhd=[locate]\Vhdx\Zorg.vhdx
-bcdedit /set {guid} osdevice vhd=[locate]\Vhdx\Zorg.vhdx
+bcdedit /set {guid} device vhd=[locate]\Vhdx\YourVHD.vhdx
+bcdedit /set {guid} osdevice vhd=[locate]\Vhdx\YourVHD.vhdx
 ```
 
 HardDiskVolume, no letter and no hunting. You name the exact volume. BCD shows it back resolved to a letter, but you set identity, not nickname:
 
 ```cmd
-bcdedit /set {guid} device vhd=[\Device\HardDiskVolume7]\Vhdx\Zorg.vhdx
-bcdedit /set {guid} osdevice vhd=[\Device\HardDiskVolume7]\Vhdx\Zorg.vhdx
+bcdedit /set {guid} device vhd=[\Device\HardDiskVolume7]\Vhdx\YourVHD.vhdx
+bcdedit /set {guid} osdevice vhd=[\Device\HardDiskVolume7]\Vhdx\YourVHD.vhdx
 ```
 
 Find which HardDiskVolume you are standing on before you guess:
@@ -47,8 +47,8 @@ bcdedit /set {guid} osdevice partition=\Device\HardDiskVolume5
 Double brackets. Outer is the VHD file, inner is the WIM inside it. This is how a recovery door and an OS door can be siblings on one menu:
 
 ```cmd
-bcdedit /set {guid} device ramdisk=[[F:]\Vhdx\Usb.VHDX]\sources\boot.wim,{ramdiskoptions}
-bcdedit /set {guid} osdevice ramdisk=[[F:]\Vhdx\Usb.VHDX]\sources\boot.wim,{ramdiskoptions}
+bcdedit /set {guid} device ramdisk=[[F:]\Vhdx\Recovery.VHDX]\sources\boot.wim,{ramdiskoptions}
+bcdedit /set {guid} osdevice ramdisk=[[F:]\Vhdx\Recovery.VHDX]\sources\boot.wim,{ramdiskoptions}
 bcdedit /set {guid} winpe Yes
 bcdedit /set {guid} detecthal Yes
 ```
