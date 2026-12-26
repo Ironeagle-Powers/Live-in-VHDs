@@ -28,6 +28,11 @@ VHD and BCD knowledge for people who already know a little and hit the wall anyw
 
 Case is handwriting. Windows-written entries preserve on-disk filename case: vhd=[F:]\Vhdx\Recovery.VHDX, \Windows\System32\Winload.efi. Human-written entries look typed: YourVHD.vhdx, \Windows\system32\winload.efi.
 
+## Guide and commands
+
+- [General guide](guide.md) — VHDX sizing, BCD, all-locate, resume, recovery chain, WIM/WIMBoot, drivers, boot errors. No scripts, every block is a command you run by hand.
+- [Rare commands](commands.md) — the forms guides skip, plus fixes that are not reinstalls.
+
 ## Scripts
 
 Read-only first. Export before you touch anything.
