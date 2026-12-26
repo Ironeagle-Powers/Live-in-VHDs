@@ -249,4 +249,12 @@ Credential Manager access denied, and Windows Search error 5, are folder permiss
 
 **Can I nest VHDXs?** Not very well, and they won't boot if that's your intent. EFI VHDXs nest deep and BCD boot finds them. An OS inside another VHD loads differently.
 
-**Clone won't boot.** Your clone is of a live hard drive and it matches the VHDX you are trying to boot, so it gets confused and fails. Same identity, two claimants.
+**Clone won't boot.** Your clone is of a live hard drive and it matches the VHDX you are trying to boot, so it gets confused and fails. Same identity, two claimants. Safest first move: offline the twin, so only one claimant is present. Permanent fix: change the clone's disk signature, then re-point any BCD entries that referenced the old identity and verify with `bcdedit /enum` before rebooting.
+
+```cmd
+diskpart
+list disk
+select disk X
+uniqueid disk
+uniqueid disk id=XXXXXXXX
+```
