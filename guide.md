@@ -264,3 +264,9 @@ select disk X
 uniqueid disk
 uniqueid disk id=XXXXXXXX
 ```
+
+## defaultuser0 and RID 1000
+
+During setup, Windows creates a placeholder user, `defaultuser0`, sitting at RID 1000. Your real user is created next, at RID 1001. Setup does its work as the placeholder, then deletes `defaultuser0` at the end, and everything it set up is inherited by your user.
+
+That is why a minimal unattend that lands you at RID 1000 is not a hack: you are taking the seat setup itself uses. Identity is assigned last in the setup map — contents and index first, name this PC and user at the end. Whoever sits at 1000 when setup finishes owns what setup built.
