@@ -108,3 +108,11 @@ net start WSearch
 ```
 
 WSearch asks for privileges including `SeTcbPrivilege` and `SeAssignPrimaryTokenPrivilege`. If `net start` answers 1297, the service account has lost rights it needs, and Search sits in the logon path through SearchHost, Start search, and shell integration, so the wait lands on your desktop. Repairing Search's service rights fixed this exact five-minute wait on a machine where everyone wanted to blame the boot chain. Fix the service, not the EFI.
+
+## "Portable workstation" errors in VHDX land
+
+Windows Backup and friends refuse because the OS thinks it is a portable/Windows To Go install. Common on VHDX boots. Clear the flag, reboot, try again:
+
+```cmd
+reg add "HKLM\SYSTEM\CurrentControlSet\Control" /v "PortableOperatingSystem" /t REG_DWORD /d 0 /f
+```
