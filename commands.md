@@ -65,8 +65,8 @@ bcdedit /set {resume-guid} filepath locate=\hiberfil.sys
 Quote the whole device value. bcdedit output will not show the quotes back, but they are what makes it take:
 
 ```cmd
-bcdedit /set {guid} device "vhd=[G:]\WindowsImageBackup\Leeloo\Backup 2026-01-12 020014\disk.vhdx"
-bcdedit /set {guid} osdevice "vhd=[G:]\WindowsImageBackup\Leeloo\Backup 2026-01-12 020014\disk.vhdx"
+bcdedit /set {guid} device "vhd=[G:]\WindowsImageBackup\YourPC\Backup DATE TIME\disk.vhdx"
+bcdedit /set {guid} osdevice "vhd=[G:]\WindowsImageBackup\YourPC\Backup DATE TIME\disk.vhdx"
 ```
 
 ## See the stores nobody looks at
