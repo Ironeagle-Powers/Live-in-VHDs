@@ -143,3 +143,36 @@ A new WinRE WIM needs the main OS set to it, or `/enable` reports success and st
 **Can I nest VHDXs?** Not very well, and they won't boot if that's your intent. EFI VHDXs nest deep and BCD boot finds them. An OS inside another VHD loads differently.
 
 **Clone won't boot.** Your clone is of a live hard drive and it matches the VHDX you are trying to boot, so it gets confused and fails. Same identity, two claimants.
+
+## Access denied on a service folder
+
+Orphaned SIDs from a previous install or clone sit at the top of the ACL, and the service dies with access denied even though you are Administrator. Do not reset all of `C:\Users` or `C:\ProgramData`. Reset the one folder the service itself uses. Credential Manager (`%ProgramData%\Microsoft\Vault`) and Windows Search (`%ProgramData%\Microsoft\Search`) are above. The other usual suspects:
+
+Windows Update — stop the services first:
+
+```cmd
+net stop wuauserv
+net stop bits
+takeown /f "%SystemRoot%\SoftwareDistribution" /r /d y
+icacls "%SystemRoot%\SoftwareDistribution" /reset /t /c
+icacls "%SystemRoot%\SoftwareDistribution" /inheritance:e /t /c
+net start bits
+net start wuauserv
+```
+
+Cryptographic Services:
+
+```cmd
+net stop cryptsvc
+takeown /f "%SystemRoot%\System32\catroot2" /r /d y
+icacls "%SystemRoot%\System32\catroot2" /reset /t /c
+icacls "%SystemRoot%\System32\catroot2" /inheritance:e /t /c
+net start cryptsvc
+```
+
+Your own folders after a reinstall or clone, same two lines instead of clicking through Security dialogs:
+
+```cmd
+takeown /f "D:\TargetFolder" /r /d y
+icacls "D:\TargetFolder" /reset /t /c /q
+```
