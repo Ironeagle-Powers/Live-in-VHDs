@@ -88,6 +88,8 @@ bcdedit /set {current} device locate=\\?\Volume{GUID}\Device\HardDiskVolume5
 
 ## Credential Manager says access denied
 
+> **Buyer beware:** the `takeown` / `icacls` commands in this section and below reset ownership and permissions on the named folder. They are scoped to one service folder at a time on purpose. Run them exactly as written, admin CMD, on the folder named — do not widen them to `C:\Users`, `C:\ProgramData`, or a whole drive. Resetting permissions broadly can break profile isolation and re-break the services you are fixing. If you are not sure the folder is the problem, stop and check first.
+
 Reset ownership and permissions on the Vault folder. Run admin CMD:
 
 ```cmd
