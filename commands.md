@@ -176,3 +176,42 @@ Your own folders after a reinstall or clone, same two lines instead of clicking 
 takeown /f "D:\TargetFolder" /r /d y
 icacls "D:\TargetFolder" /reset /t /c /q
 ```
+
+## Networking fixes, mild to full reset
+
+Start mild. A forced bad public DNS server (something set your DNS to a resolver that is dead, hijacked, or lying) looks like "internet is down" when only name resolution is. Check what you are actually using:
+
+```cmd
+ipconfig /all
+nslookup example.com
+nslookup example.com 1.1.1.1
+```
+
+If the second lookup works and the first does not, your DNS is the problem, not your connection. Set a known-good resolver on the adapter, or clear the forced one back to automatic:
+
+```cmd
+netsh interface ip set dns name="Ethernet" source=dhcp
+netsh interface ip set dns name="Ethernet" static 1.1.1.1
+netsh interface ip add dns name="Ethernet" 8.8.8.8 index=2
+```
+
+Full reset ladder, in order. Release and renew the lease, clear the ARP cache, purge and reload the NetBIOS name cache, flush and re-register DNS:
+
+```cmd
+ipconfig /release
+ipconfig /renew
+arp -d *
+nbtstat -R
+nbtstat -RR
+ipconfig /flushdns
+ipconfig /registerdns
+```
+
+Still broken after that, the stack itself:
+
+```cmd
+netsh winsock reset
+netsh int ip reset
+```
+
+Reboot after the stack reset. And if networking only works after booting another OS first, suspect the adapter's early initialization — driver provenance matters, a WIMBoot with known drivers beats a Frankenbuild with mystery ones.
