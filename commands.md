@@ -85,3 +85,13 @@ Tested, auto repair loop. Locate wants a file path to hunt for, not a volume ide
 ```cmd
 bcdedit /set {current} device locate=\\?\Volume{GUID}\Device\HardDiskVolume5
 ```
+
+## Credential Manager says access denied
+
+Reset ownership and permissions on the Vault folder. Run admin CMD:
+
+```cmd
+takeown /f "%ProgramData%\Microsoft\Vault" /r /d y
+icacls "%ProgramData%\Microsoft\Vault" /reset /t /c
+icacls "%ProgramData%\Microsoft\Vault" /inheritance:e /t /c
+```
