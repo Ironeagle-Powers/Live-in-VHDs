@@ -116,3 +116,21 @@ Windows Backup and friends refuse because the OS thinks it is a portable/Windows
 ```cmd
 reg add "HKLM\SYSTEM\CurrentControlSet\Control" /v "PortableOperatingSystem" /t REG_DWORD /d 0 /f
 ```
+
+## Common VHDX questions
+
+**Duplicate boot entries keep breeding.** Quit using the `/f UEFI` switch. Every `bcdboot /s ... /f UEFI` registers another firmware entry. Once a VHD has its EFI, only `bcdboot \Windows` after that. Re-running `/s /f` on a VHD with recovery enabled can put it in a repair loop, and then it is garbage, throw it away.
+
+**reagentc says enabled but WinRE does not work.** Reset the reagentc image path for their drive:
+
+```cmd
+reagentc /setreimage /path R:\Recovery\WindowsRE /target C:\Windows
+reagentc /enable
+reagentc /info
+```
+
+A new WinRE WIM needs the main OS set to it, or `/enable` reports success and stays disabled.
+
+**Can I nest VHDXs?** Not very well, and they won't boot if that's your intent. EFI VHDXs nest deep and BCD boot finds them. An OS inside another VHD loads differently.
+
+**Clone won't boot.** Your clone is of a live hard drive and it matches the VHDX you are trying to boot, so it gets confused and fails. Same identity, two claimants.
