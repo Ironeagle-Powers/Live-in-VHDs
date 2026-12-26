@@ -138,6 +138,12 @@ reagentc /enable
 reagentc /info
 ```
 
+Index belongs to the push-button reset image, not WinRE. `/setreimage` is path only; `/setosimage` is path plus index:
+
+```cmd
+reagentc /setosimage /path R:\RecoveryImage /index 1 /target C:\Windows
+```
+
 A new WinRE WIM needs the main OS set to it, or `/enable` reports success and stays disabled.
 
 **Can I nest VHDXs?** Not very well, and they won't boot if that's your intent. EFI VHDXs nest deep and BCD boot finds them. An OS inside another VHD loads differently.

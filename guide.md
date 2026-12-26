@@ -150,6 +150,12 @@ reagentc /enable
 reagentc /info
 ```
 
+Index belongs to the push-button reset image, not WinRE. `/setreimage` is path only; `/setosimage` is path plus index:
+
+```cmd
+reagentc /setosimage /path R:\RecoveryImage /index 1 /target C:\Windows
+```
+
 By hand in WinRE, when you need to change what boots next:
 
 ```cmd
