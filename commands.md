@@ -95,3 +95,16 @@ takeown /f "%ProgramData%\Microsoft\Vault" /r /d y
 icacls "%ProgramData%\Microsoft\Vault" /reset /t /c
 icacls "%ProgramData%\Microsoft\Vault" /inheritance:e /t /c
 ```
+
+## Five-minute "Please wait" that is not your boot chain
+
+If you hear desktop sounds and then sit on "Please wait," boot already finished. EFI, boot manager, and winload are done. Windows is alive and waiting on services. Check the boot times in Event Viewer (Diagnostics-Performance, Event 100): if they land on almost exactly the same ~300 seconds every time, that is timeout arithmetic, not slow storage. Nothing struggles to exactly five minutes three boots in a row. Something waits.
+
+One culprit worth checking before you blame your BCD: Windows Search failing to start because a privilege it requires does not exist in the service account configuration (error 1297). Ask the service what it needs:
+
+```cmd
+sc qprivs WSearch
+net start WSearch
+```
+
+WSearch asks for privileges including `SeTcbPrivilege` and `SeAssignPrimaryTokenPrivilege`. If `net start` answers 1297, the service account has lost rights it needs, and Search sits in the logon path through SearchHost, Start search, and shell integration, so the wait lands on your desktop. Repairing Search's service rights fixed this exact five-minute wait on a machine where everyone wanted to blame the boot chain. Fix the service, not the EFI.
